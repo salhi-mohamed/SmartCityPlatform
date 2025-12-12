@@ -1,0 +1,53 @@
+<definitions name="AirQualityService"
+             targetNamespace="http://www.examples.com/wsdl/AirQualityService.wsdl"
+             xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="http://www.examples.com/wsdl/AirQualityService.wsdl"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+    <message name="GetAQIRequest">
+        <part name="city" type="xsd:string"/>
+    </message>
+    <message name="GetAQIResponse">
+        <part name="aqi" type="xsd:int"/>
+        <part name="status" type="xsd:string"/>
+    </message>
+
+    <message name="CompareAQIRequest">
+        <part name="city1" type="xsd:string"/>
+        <part name="city2" type="xsd:string"/>
+    </message>
+    <message name="CompareAQIResponse">
+        <part name="result" type="xsd:string"/> </message>
+
+    <portType name="AirQualityPortType">
+        <operation name="GetAQI">
+            <input message="tns:GetAQIRequest"/>
+            <output message="tns:GetAQIResponse"/>
+        </operation>
+        <operation name="CompareAQI">
+            <input message="tns:CompareAQIRequest"/>
+            <output message="tns:CompareAQIResponse"/>
+        </operation>
+    </portType>
+
+    <binding name="AirQualityBinding" type="tns:AirQualityPortType">
+        <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="GetAQI">
+            <soap:operation soapAction="GetAQI"/>
+            <input><soap:body use="encoded" namespace="urn:examples:airquality" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></input>
+            <output><soap:body use="encoded" namespace="urn:examples:airquality" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></output>
+        </operation>
+        <operation name="CompareAQI">
+            <soap:operation soapAction="CompareAQI"/>
+            <input><soap:body use="encoded" namespace="urn:examples:airquality" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></input>
+            <output><soap:body use="encoded" namespace="urn:examples:airquality" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></output>
+        </operation>
+    </binding>
+
+    <service name="AirQualityService">
+        <port name="AirQualityPort" binding="tns:AirQualityBinding">
+            <soap:address location="http://localhost:3002/wsdl"/>
+        </port>
+    </service>
+</definitions>
